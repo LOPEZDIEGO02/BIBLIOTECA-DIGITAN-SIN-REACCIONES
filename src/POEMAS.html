@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Digital USAM - Galería de Libros</title>
+  <style>
+    /* ===========================
+       ESTILOS GENERALES
+    ============================ */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #105555;
+      color: white;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: white;
+    }
+    /* ===========================
+       CABECERA / MENÚ PRINCIPAL
+    ============================ */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background-color: #2a5468;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-30px);
+      animation: fadeSlideDown 1s ease forwards;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 40px;
+    }
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .nav-buttons select,
+    .nav-buttons button {
+      background-color: #105555;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .nav-buttons select:hover,
+    .nav-buttons button:hover {
+      background-color: #1a3d5e;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background-color: #04173f75;
+      border-radius: 20px;
+      padding: 5px 10px;
+    }
+    .search-bar input {
+      background: none;
+      border: none;
+      color: white;
+      outline: none;
+      padding-left: 5px;
+    }
+    /* ===========================
+       GALERÍA DE LIBROS
+    ============================ */
+    .galeria {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 30px;
+    }
+    .libro {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      width: 200px;
+      height: 300px;
+      background-color: #0a1a2b;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeUp 1s ease forwards;
+      cursor: pointer;
+    }
+    /* Animaciones escalonadas para la galería */
+    .libro:nth-child(1) { animation-delay: 0.8s; }
+    .libro:nth-child(2) { animation-delay: 1s; }
+    .libro:nth-child(3) { animation-delay: 1.2s; }
+    .libro:nth-child(4) { animation-delay: 1.4s; }
+    .libro:nth-child(5) { animation-delay: 1.6s; }
+    .libro:nth-child(6) { animation-delay: 1.8s; }
+    .libro:nth-child(7) { animation-delay: 2s; }
+    .libro:nth-child(8) { animation-delay: 2.2s; }
+    .libro:nth-child(9) { animation-delay: 2.4s; }
+    .libro:nth-child(10) { animation-delay: 2.6s; }
+    .libro img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+    .libro:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .libro:hover img {
+      opacity: 1;
+    }
+    /* ===========================
+       MENÚ HAMBURGUESA (RESPONSIVE)
+    ============================ */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .hamburger span {
+      background: white;
+      height: 3px;
+      width: 25px;
+      margin: 4px 0;
+      transition: all 0.3s ease;
+    }
+    /* ===========================
+       MENÚ MÓVIL
+    ============================ */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: #0d2f48;
+      padding: 15px;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .mobile-menu.show {
+      display: flex;
+    }
+    .mobile-menu button,
+    .mobile-menu select {
+      background-color: #1a3d5e;
+      border: none;
+      color: white;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    /* ===========================
+       ANIMACIONES CSS
+    ============================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* ===========================
+       RESPONSIVIDAD
+    ============================ */
+    @media (max-width: 900px) {
+      .nav-buttons,
+      .search-bar {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .galeria {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===========================
+       CABECERA
+  ============================ -->
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/El_Libro_Total_logo.png" alt="Logo El Libro Total">
+      <h2>BIBLIOTECA DIGITAL <span style="color: #66ccff;">USAM</span></h2>
+    </div>
+    <div class="nav-buttons">
+      <select><option>LIBROS</option></select>
+      <select><option>MÚSICA</option></select>
+      <button>MENÚ</button>
+    </div>
+    <div class="search-bar">
+      🔍 <input type="text" id="search" placeholder="BUSCAR...">
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+  <!-- ===========================
+       MENÚ MÓVIL
+  ============================ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <select><option>LIBROS</option></select>
+    <select><option>MÚSICA</option></select>
+    <button>MENÚ</button>
+  </div>
+  <!-- ===========================
+       GALERÍA DE LIBROS
+  ============================ -->
+  <section class="galeria">
+    <div class="libro" onclick="animarYRedirigir('http://127.0.0.1:5501/src/libros/libro.html')">
+      <img src="../src/portadas/sci-fi-book-cover-template-a1ec26573b7a71617c38ffc6e356eef9_screen.jpg" alt="Libro 1">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro2.html')">
+      <img src="../src/portadas/1003w-D45iCPGnKec.webp" alt="Libro 2">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 3">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 4">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 5">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 6">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 7">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 8">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 9">
+    </div>
+    <div class="libro" onclick="animarYRedirigir('libros/libro3.html')">
+      <img src="../src/portadas/2e59bad6-fc8e-4f86-9802-4b83f70b3f88.webp" alt="Libro 10">
+    </div>
+  </section>
+  <!-- ===========================
+       SCRIPT DE FUNCIONALIDAD
+  ============================ -->
+  <script>
+    // ---- Menú hamburguesa ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('show');
+      hamburger.classList.toggle('open');
+    });
+    // ---- Simulación de búsqueda ----
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        alert('Buscando: ' + searchInput.value);
+      }
+    });
+    // ---- Función de redirección con animación ----
+    function animarYRedirigir(url) {
+      const libro = event.currentTarget;
+      libro.style.transform = 'scale(0.95)';
+      libro.style.transition = 'transform 0.2s ease';
+      setTimeout(() => {
+        window.location.href = url;
+      }, 200);
+    }
+  </script>
+</body>
+</html>

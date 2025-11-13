@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libro Digital Realista</title>
+  <style>
+    :root {
+      --color-primary: #2c3e50;
+      --color-paper: #faf8f4;
+      --color-shadow: rgba(0, 0, 0, 0.4);
+      --color-text: #2e2e2e;
+      --color-border: #d4c8b0;
+      --transition-speed: 1.2s;
+      --book-width: 90%;
+      --book-height: 550px;
+    }
+
+    body {
+      font-family: 'Garamond', 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: radial-gradient(circle at center, #0a192f 0%, #001020 100%);
+      color: var(--color-text);
+    }
+
+    /* Contenedor del libro */
+    .book-container {
+      perspective: 2500px;
+      width: var(--book-width);
+      max-width: 900px;
+      height: var(--book-height);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      overflow: visible;
+      position: relative;
+      transform: rotateX(5deg) rotateY(0deg);
+    }
+
+    /* Libro */
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      background: linear-gradient(to bottom, #5a4a3a, #3a2a1a);
+      border-radius: 10px;
+      overflow: visible;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Páginas */
+    .page {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background: var(--color-paper);
+      box-shadow:
+        inset 0 0 8px rgba(255, 255, 255, 0.5),
+        0 5px 15px rgba(0, 0, 0, 0.4);
+      backface-visibility: hidden;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      border-radius: 5px;
+      transform-style: preserve-3d;
+      transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+      background-image: 
+        radial-gradient(rgba(0, 0, 0, 0.08) 0%, transparent 70%),
+        repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(0,0,0,0.02) 3px, transparent 4px);
+    }
+
+    /* Contenido de cada página */
+    .page .content {
+      padding: 30px;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: justify;
+      background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+    }
+
+    .page h2 {
+      color: var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .page:nth-child(odd) {
+      left: 0;
+      transform-origin: right center;
+      z-index: 5;
+      filter: drop-shadow(-4px 0 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .page:nth-child(even) {
+      left: 50%;
+      transform-origin: left center;
+      z-index: 4;
+      filter: drop-shadow(4px 0 4px rgba(0, 0, 0, 0.2));
+    }
+
+    /* Sombras dinámicas entre páginas */
+    .page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 0.08),
+        rgba(255, 255, 255, 0.05),
+        rgba(0, 0, 0, 0.08)
+      );
+      opacity: 0.2;
+      transition: opacity 0.5s ease;
+    }
+
+    .page:hover::after {
+      opacity: 0.4;
+    }
+
+    /* Zonas de clic invisibles */
+    .click-zone {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .left-zone {
+      left: 0;
+    }
+
+    .right-zone {
+      right: 0;
+    }
+
+    /* Sombra debajo del libro (efecto de elevación) */
+    .book-container::after {
+      content: "";
+      position: absolute;
+      width: 80%;
+      height: 40px;
+      bottom: -30px;
+      left: 10%;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.5), transparent 70%);
+      filter: blur(6px);
+      opacity: 0.8;
+      transform: rotateX(90deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="book-container">
+    <div class="book" id="book">
+      <!-- Páginas del libro -->
+      <div class="page" data-page="1">
+        <div class="content">
+          <h2>Página 1</h2>
+          <p>Esta es la portada o primera hoja del libro.</p>
+        </div>
+      </div>
+      <div class="page" data-page="2">
+        <div class="content">
+          <h2>Página 2</h2>
+          <p>Contenido de la página 2. Lado derecho del libro al iniciar.</p>
+        </div>
+      </div>
+      <div class="page" data-page="3">
+        <div class="content">
+          <h2>Página 3</h2>
+          <p>Contenido de la página 3. Aparece después de girar la hoja.</p>
+        </div>
+      </div>
+      <div class="page" data-page="4">
+        <div class="content">
+          <h2>Página 4</h2>
+          <p>Contenido de la página 4. Aparece junto a la página 3.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zonas clicables invisibles -->
+    <div class="click-zone left-zone" id="prevZone"></div>
+    <div class="click-zone right-zone" id="nextZone"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const pages = document.querySelectorAll(".page");
+      const nextZone = document.getElementById("nextZone");
+      const prevZone = document.getElementById("prevZone");
+      let currentPair = 0;
+
+      function initBook() {
+        pages.forEach((page, i) => {
+          page.style.transform = "rotateY(0deg)";
+          page.style.zIndex = pages.length - i;
+        });
+        currentPair = 0;
+      }
+
+      function nextPage() {
+        const leftIndex = currentPair * 2;
+        const rightIndex = leftIndex + 1;
+        if (rightIndex < pages.length - 1) {
+          pages[leftIndex].style.transform = "rotateY(-180deg)";
+          pages[rightIndex].style.transform = "rotateY(-180deg)";
+          currentPair++;
+        }
+      }
+
+      function prevPage() {
+        if (currentPair > 0) {
+          currentPair--;
+          const leftIndex = currentPair * 2;
+          const rightIndex = leftIndex + 1;
+          pages[leftIndex].style.transform = "rotateY(0deg)";
+          pages[rightIndex].style.transform = "rotateY(0deg)";
+        }
+      }
+
+      nextZone.addEventListener("click", nextPage);
+      prevZone.addEventListener("click", prevPage);
+      initBook();
+    });
+  </script>
+</body>
+</html>
